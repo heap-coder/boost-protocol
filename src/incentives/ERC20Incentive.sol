@@ -105,7 +105,7 @@ contract ERC20Incentive is Incentive {
         (uint256 amount) = abi.decode(claim_.data, (uint256));
 
         // Ensure the amount is a multiple of the reward and reduce the max claims accordingly
-        if (amount % reward != 0) revert BoostError.ClaimFailed(msg.sender, abi.encodePacked(claim_.target, amount));
+        if (amount % reward != 0) revert BoostError.ClaimFailed(msg.sender, abi.encode(claim_));
         maxClaims -= amount / reward;
 
         // Transfer the tokens back to the intended recipient
