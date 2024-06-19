@@ -13,7 +13,7 @@ import {
 export type { PrepareVestingBudgetPayload };
 
 export class VestingBudget extends Deployable {
-  protected payload: Partial<PrepareVestingBudgetPayload> = {
+  protected payload: PrepareVestingBudgetPayload = {
     owner: zeroAddress,
     authorized: [],
     start: 0n,
@@ -29,17 +29,20 @@ export class VestingBudget extends Deployable {
     };
   }
 
-  protected override buildParameters(config: Config): GenericDeployableParams {
-    if (!this.payload.owner || this.payload.owner === zeroAddress)
-      this.payload.owner = getAccount(config).address;
+  public override buildParameters(config: Config): GenericDeployableParams {
+    if (!this.payload.owner || this.payload.owner === zeroAddress) {
+      const owner = getAccount(config).address;
+      if (owner) {
+        this.payload.owner = owner;
+      } else {
+        // throw?
+        console.warn('Unable to ascertain owner for budget');
+      }
+    }
     return {
       abi: VestingBudgetArtifact.abi,
       bytecode: VestingBudgetArtifact.bytecode as Hex,
-      args: [
-        prepareVestingBudgetPayload(
-          this.payload as Required<PrepareVestingBudgetPayload>,
-        ),
-      ],
+      args: [prepareVestingBudgetPayload(this.payload)],
     };
   }
 }
