@@ -31,4 +31,7 @@ export default {
       },
     },
   },
+  define: {
+    __DEFAULT_CHAIN_ID__: 31337,
+  },
 };
