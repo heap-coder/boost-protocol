@@ -56,8 +56,8 @@ import {
   type WriteParams,
 } from '../utils';
 import type {
-  GetIncentiveScalarParams,
-  IncentiveCriteria,
+  GetIncentiveScalarV2Params,
+  IncentiveCriteriaV2,
 } from './ERC20VariableCriteriaIncentiveV2';
 
 export { erc20PeggedVariableCriteriaIncentiveV2Abi };
@@ -112,7 +112,7 @@ export interface ERC20PeggedVariableCriteriaIncentiveV2Payload {
    *
    * @type {IncentiveCriteria}
    */
-  criteria: IncentiveCriteria;
+  criteria: IncentiveCriteriaV2;
 }
 
 /**
@@ -231,7 +231,7 @@ export class ERC20PeggedVariableCriteriaIncentiveV2 extends DeployableTarget<
    * @throws {InvalidCriteriaTypeError | NoMatchingLogsError | DecodedArgsError}
    */
   public async getIncentiveScalar(
-    { chainId, hash, knownSignatures }: GetIncentiveScalarParams,
+    { chainId, hash, knownSignatures }: GetIncentiveScalarV2Params,
     params?: ReadParams,
   ): Promise<bigint> {
     const criteria = await this.getIncentiveCriteria(params);
@@ -616,7 +616,7 @@ export class ERC20PeggedVariableCriteriaIncentiveV2 extends DeployableTarget<
    */
   public async getIncentiveCriteria(
     params?: ReadParams,
-  ): Promise<IncentiveCriteria> {
+  ): Promise<IncentiveCriteriaV2> {
     try {
       const criteria =
         await readErc20PeggedVariableCriteriaIncentiveV2GetIncentiveCriteria(

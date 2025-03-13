@@ -66,10 +66,10 @@ export interface ERC20VariableCriteriaIncentiveV2Payload {
    *
    * @type {IncentiveCriteria}
    */
-  criteria: IncentiveCriteria;
+  criteria: IncentiveCriteriaV2;
 }
 
-export interface IncentiveCriteria {
+export interface IncentiveCriteriaV2 {
   /**
    * The type of criteria used, either function signature or event signature.
    *
@@ -104,9 +104,9 @@ export interface IncentiveCriteria {
   valueType: ValueType;
 }
 
-export interface ReadIncentiveCriteriaParams extends ReadParams {}
+export interface ReadIncentiveCriteriaV2Params extends ReadParams {}
 
-export interface GetIncentiveScalarParams {
+export interface GetIncentiveScalarV2Params {
   chainId: number;
   hash: Hex;
   knownSignatures: Record<Hex, AbiFunction | AbiEvent>;
@@ -152,7 +152,7 @@ export class ERC20VariableCriteriaIncentiveV2 extends ERC20VariableIncentive<
    */
   public async getIncentiveCriteria(
     params?: ReadParams,
-  ): Promise<IncentiveCriteria> {
+  ): Promise<IncentiveCriteriaV2> {
     try {
       const criteria =
         await readErc20VariableCriteriaIncentiveV2GetIncentiveCriteria(
@@ -242,7 +242,7 @@ export class ERC20VariableCriteriaIncentiveV2 extends ERC20VariableIncentive<
    * @throws {InvalidCriteriaTypeError | NoMatchingLogsError | DecodedArgsError}
    */
   public async getIncentiveScalar(
-    { chainId, hash, knownSignatures }: GetIncentiveScalarParams,
+    { chainId, hash, knownSignatures }: GetIncentiveScalarV2Params,
     params?: ReadParams,
   ): Promise<bigint> {
     const criteria = await this.getIncentiveCriteria(params);
@@ -376,7 +376,7 @@ export class ERC20VariableCriteriaIncentiveV2 extends ERC20VariableIncentive<
  * };
  * deployIncentive(actionPayload);
  */
-export function gasRebateIncentiveCriteria(): IncentiveCriteria {
+export function gasRebateIncentiveCriteriaV2(): IncentiveCriteriaV2 {
   return {
     criteriaType: SignatureType.EVENT,
     signature: zeroHash,
